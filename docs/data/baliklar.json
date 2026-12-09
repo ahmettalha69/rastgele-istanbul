@@ -1,0 +1,33 @@
+{
+  "_aciklama": "İstanbul'da oltayla en çok tutulan deniz balıkları. 'boy', 'miktar' ve 'yasak' alanları 6/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği Çizelge 7'den (Resmî Gazete 11.08.2024, sayı 32629) ve 16.09.2026 tarihli değişikliğinden (sayı 33372) alınmıştır. 'miktar': 'kg' = kişi başı toplam 5 kg kuralına tabi. 'aylar' resmi değildir: balıkçıların genel tecrübesine göre bol tutulduğu aylar (1 = Ocak), yıldan yıla değişir.",
+  "kaynak": {
+    "teblig": "https://www.resmigazete.gov.tr/eskiler/2024/08/20240811-4.htm",
+    "degisiklik": "https://www.resmigazete.gov.tr/eskiler/2026/09/20260916-5.pdf"
+  },
+  "baliklar": [
+    { "ad": "İstavrit", "boy": "12 cm", "miktar": "kg", "yasak": null, "aylar": [1, 2, 3, 4, 9, 10, 11, 12], "not": "Çaparinin kralı. Köprüde, iskelede bol." },
+    { "ad": "Lüfer", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [9, 10, 11, 12], "not": "Defne yaprağı, çinekop, sarıkanat, lüfer, kofana: hepsi aynı balık, boyu farklı." },
+    { "ad": "Palamut", "boy": "25 cm", "miktar": "kg", "yasak": "1 Nisan – 14 Ağustos", "aylar": [9, 10, 11], "not": "Sonbaharda Boğaz'dan sürü hâlinde geçer." },
+    { "ad": "Kolyoz", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [8, 9, 10, 11], "not": "Uskumrunun kuzeni, çapariye hızlı vurur." },
+    { "ad": "Uskumru", "boy": "20 cm", "miktar": "kg", "yasak": null, "aylar": [10, 11, 12], "not": "" },
+    { "ad": "Mezgit", "boy": "13 cm", "miktar": "kg", "yasak": null, "aylar": [12, 1, 2, 3], "not": "Soğuk suyu sever, kışın derinden gelir." },
+    { "ad": "Levrek", "boy": "25 cm", "miktar": "kg", "yasak": null, "aylar": [11, 12, 1, 2, 3], "not": "Dalgalı, bulanık suda kıyıya yanaşır." },
+    { "ad": "Karagöz", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [10, 11, 12, 1, 2, 3, 4], "not": "Kayalık meraların balığı." },
+    { "ad": "Sargoz", "boy": "21 cm", "miktar": "kg", "yasak": null, "aylar": [11, 12, 1, 2, 3], "not": "Lodostan sonra köpüklü suda aranır." },
+    { "ad": "Kefal", "boy": "20 cm (has kefal 30 cm)", "miktar": "kg", "yasak": null, "aylar": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "not": "Yıl boyu var, ekmek içiyle bile gelir." },
+    { "ad": "Kırlangıç", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [12, 1, 2, 3], "not": "" },
+    { "ad": "Çipura", "boy": "20 cm", "miktar": "kg", "yasak": null, "aylar": [5, 6, 7, 8, 9, 10], "not": "" },
+    { "ad": "Barbunya", "boy": "12 cm", "miktar": "kg", "yasak": null, "aylar": [5, 6, 7, 8, 9], "not": "" },
+    { "ad": "Kalkan", "boy": "45 cm", "miktar": "1 adet", "yasak": "15 Nisan – 15 Haziran", "aylar": [11, 12, 1, 2, 3], "not": "Kıyıdan nadir, çoğunlukla tekneden." }
+  ],
+  "kurallar": [
+    "Kişi başı en fazla 5 kg balık götürülebilir; tek balık 5 kg'ı geçerse o balık sayılır.",
+    "Adetle sınırlı türlerden (kalkan gibi) toplam en fazla 3 adet.",
+    "Boy sınırında %5 tolerans var; daha küçüğünü suya geri bırak.",
+    "En fazla 4 olta, olta başına en fazla 6 iğne; çapari ise tek takım, en fazla 15 iğne.",
+    "Işıkla balık avlamak, tırıvırı (paraşüt) ve çırpma olta yasak.",
+    "1 Nisan – 15 Kasım arası şamandırayla çevrili yüzme alanlarında avlanmak yasak.",
+    "İstanbul Boğazı'nda gemi trafik ayrım şeridinde avlanmak yasak (Eylül 2026'dan beri).",
+    "Amatörün tuttuğu balık satılamaz."
+  ]
+}

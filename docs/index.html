@@ -558,10 +558,11 @@
       const t = h.time[i], gi = gun.time.indexOf(t.slice(0, 10));
       if (gi < 0) continue;
       const dog = dakika(gun.sunrise[gi]), bat = dakika(gun.sunset[gi]), dk = dakika(t);
-      if (dk < dog - 60 || dk > bat + 60) continue;
+      // İki saatlik aralık şafaktan en çok bir saat önce başlasın, batımdan en geç yarım saat sonra bitsin
+      if (dk < dog - 60 || dk + 120 > bat + 30) continue;
       const puan = (j) => h.wind_speed_10m[j] + .5 * (h.wind_gusts_10m[j] - h.wind_speed_10m[j]) + .15 * (h.precipitation_probability[j] ?? 0);
       let p = (puan(i) + puan(i + 1)) / 2;
-      const vakit = Math.abs(dk - dog) <= 90 ? "şafak" : Math.abs(dk - bat) <= 90 ? "akşamüstü" : null;
+      const vakit = Math.abs(dk - dog) <= 90 ? "şafak" : Math.abs(dk + 120 - bat) <= 60 ? "akşamüstü" : null;
       if (vakit) p -= 5;
       if (!en || p < en.p) en = { p, i, vakit };
     }

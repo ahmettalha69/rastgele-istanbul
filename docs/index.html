@@ -41,7 +41,10 @@
   .ust { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0 8px; }
   .marka { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; font-stretch: 85%; font-size: 22px; letter-spacing: -.01em; text-decoration: none; }
   .marka svg { width: 26px; height: 34px; }
-  .saat { font-size: 15px; color: var(--soluk); margin: 0; text-align: right; }
+  .bulten { margin: 0; padding: 10px 0 9px; font-size: 14px; color: var(--soluk); border-bottom: 3px double var(--murekkep); }
+  .saat { margin: 0; text-align: right; display: flex; flex-direction: column; line-height: 1.25; }
+  .saat strong { font-size: 17px; font-weight: 700; font-stretch: 88%; }
+  .saat span { font-size: 14px; color: var(--soluk); }
 
   /* Kahraman */
   .kahraman { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 28px 0 8px; }
@@ -75,20 +78,31 @@
   .halka { fill: none; stroke: var(--kopuk); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: halka 7s ease-out infinite; }
   .sahne:not(.iyi) .halka { animation: none; }
   @keyframes halka { 0%, 84% { opacity: 0; transform: scale(.3); } 88% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
-  .gunes, .bulut, .yagmur { transition: opacity .6s; }
+  .gunes, .bulut, .yagmur, .yansima { transition: opacity .6s; }
+  .sahne.kotu .yansima { opacity: 0; }
+  .sahne.orta .yansima { opacity: .4; }
+  .dalga.derin { animation-duration: 18s; }
   .sahne.kotu .gunes { opacity: 0; }
   .sahne.kotu .bulut { opacity: .45; }
   .sahne.kotu .yagmur { opacity: .35; animation: yag .6s linear infinite; }
   .sahne.orta .gunes { opacity: .35; }
   .sahne.orta .bulut { opacity: .18; }
   @keyframes yag { from { transform: translate(0, -20px); } to { transform: translate(-6px, 0); } }
+  .tekne { transform-box: fill-box; transform-origin: 50% 100%; animation: tekne 5s ease-in-out infinite; }
+  .sahne.kotu .tekne { animation-duration: 1.8s; }
+  @keyframes tekne { 0%, 100% { transform: rotate(-2.5deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(2px); } }
+  .sicrama circle { opacity: 0; animation: sicra 7s ease-out infinite; }
+  .sahne.kotu .sicrama circle { animation-duration: 1.5s; }
+  .sahne.orta .sicrama circle { animation: none; }
+  @keyframes sicra { 0%, 84% { opacity: 0; transform: translate(0, 0); } 86% { opacity: 1; } 96% { opacity: .8; transform: translate(var(--x), var(--y)); } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.3), 0); } }
   .marti { animation: uc 22s linear infinite; }
   .marti.iki { animation-duration: 31s; animation-delay: -12s; }
+  .marti.uc { animation-duration: 40s; animation-delay: -26s; }
   @keyframes uc { from { transform: translate(-80px, 0); } to { transform: translate(480px, -30px); } }
   .kanat { transform-box: fill-box; transform-origin: center; animation: cirp .5s ease-in-out infinite alternate; }
   @keyframes cirp { to { transform: scaleY(.55); } }
   @media (prefers-reduced-motion: reduce) {
-    .samandira, .vurus, .dalga, .halka, .marti, .kanat, .yagmur { animation: none !important; }
+    .samandira, .vurus, .dalga, .halka, .marti, .kanat, .yagmur, .tekne, .sicrama circle { animation: none !important; }
   }
 
   /* Bölümler */
@@ -211,12 +225,13 @@
 </head>
 <body>
 <div class="sayfa">
+  <p class="bulten">İstanbul'da olta atanların sabah bülteni. Bedava, reklamsız, her sabah yeniden.</p>
   <header class="ust">
     <a class="marka" href="./">
       <svg viewBox="0 0 26 34" aria-hidden="true"><path d="M13 1v6" stroke="#10282c" stroke-width="2"/><path d="M6 15a7 7 0 0 1 14 0z" fill="#ff5320"/><path d="M6 15h14a7 8 0 0 1-14 0z" fill="#f6fbf9" stroke="#10282c" stroke-width="1.4"/><path d="M13 23v10" stroke="#10282c" stroke-width="2"/></svg>
       Rastgele İstanbul
     </a>
-    <p class="saat" id="saat"></p>
+    <p class="saat"><strong id="tarih"></strong><span id="saat"></span></p>
   </header>
 
   <main>
@@ -240,11 +255,26 @@
         <g class="yagmur" stroke="#10282c" stroke-width="1.2" opacity="0"><path id="yagmur"/></g>
         <path fill="#2c7a85" opacity=".35" d="M0 168 V 150 H 22 V 140 H 30 V 150 H 48 Q 50 136 60 134 V 124 H 62 V 134 Q 72 136 74 150 H 92 V 106 l 2 -8 l 2 8 V 150 H 104 Q 106 126 124 120 Q 142 126 144 150 H 152 V 104 l 2 -8 l 2 8 V 150 H 172 V 158 H 400 V 168 Z"/>
         <path fill="#2c7a85" opacity=".35" d="M248 158 V 112 h -3 l 9 -26 l 9 26 h -3 V 158 Z M300 158 h 100 v 10 H 300 Z"/>
+        <g transform="translate(52 146)"><g class="tekne">
+          <path d="M20 -2 V -30" stroke="#10282c" stroke-width="1.6"/>
+          <path d="M20 -30 l 9 3 l -9 3 z" fill="#ff5320"/>
+          <path d="M20 -26 L 44 -3" stroke="#10282c" stroke-width=".8" opacity=".7"/>
+          <rect x="26" y="-13" width="12" height="11" rx="1.5" fill="#f6fbf9" stroke="#10282c" stroke-width="1.2"/>
+          <rect x="29" y="-10" width="6" height="4" fill="#2c7a85"/>
+          <path d="M-2 -3 H 54 L 47 9 H 6 Z" fill="#f6fbf9" stroke="#10282c" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M1 1 H 51" stroke="#ff5320" stroke-width="2.4"/>
+        </g></g>
         <path d="M400 -10 Q 300 40 200 132" fill="none" stroke="#10282c" stroke-width="1" opacity=".55"/>
-        <g class="marti"><g transform="translate(0 48)"><path class="kanat" d="M0 6 Q 7 -2 14 6 Q 21 -2 28 6" fill="none" stroke="#10282c" stroke-width="2.2" stroke-linecap="round"/></g></g>
-        <g class="marti iki"><g transform="translate(0 86) scale(.7)"><path class="kanat" d="M0 6 Q 7 -2 14 6 Q 21 -2 28 6" fill="none" stroke="#10282c" stroke-width="2.6" stroke-linecap="round"/></g></g>
+        <g class="marti"><g transform="translate(0 40) scale(1.5)"><path class="kanat" d="M0 6 C 6 0 12 0 17 6 C 22 0 28 0 34 6 C 28 3 22 4 17 9 C 12 4 6 3 0 6 Z" fill="#10282c"/></g></g>
+        <g class="marti iki"><g transform="translate(0 84) scale(.95)"><path class="kanat" d="M0 6 C 6 0 12 0 17 6 C 22 0 28 0 34 6 C 28 3 22 4 17 9 C 12 4 6 3 0 6 Z" fill="#10282c" opacity=".8"/></g></g>
+        <g class="marti uc"><g transform="translate(0 64) scale(.7)"><path class="kanat" d="M0 6 C 6 0 12 0 17 6 C 22 0 28 0 34 6 C 28 3 22 4 17 9 C 12 4 6 3 0 6 Z" fill="#10282c" opacity=".6"/></g></g>
         <g class="dalga arka"><path id="dalga-arka" fill="#2c7a85" opacity=".55"/></g>
         <ellipse class="halka" cx="200" cy="172" rx="34" ry="6"/>
+        <g class="sicrama" fill="#f6fbf9">
+          <circle cx="178" cy="170" r="2.6" style="--x:-14px;--y:-18px"/><circle cx="186" cy="168" r="1.8" style="--x:-6px;--y:-26px"/>
+          <circle cx="214" cy="168" r="2.2" style="--x:8px;--y:-24px"/><circle cx="222" cy="170" r="2.8" style="--x:16px;--y:-14px"/>
+          <circle cx="200" cy="166" r="1.6" style="--x:0px;--y:-30px"/>
+        </g>
         <g class="vurus"><g class="samandira">
           <path d="M200 112 V 136" stroke="#10282c" stroke-width="2.4"/>
           <circle cx="200" cy="110" r="3" fill="#ff5320"/>
@@ -253,6 +283,8 @@
           <path d="M200 172 V 198" stroke="#10282c" stroke-width="2.4"/>
         </g></g>
         <g class="dalga"><path id="dalga-on" fill="#12505e"/></g>
+        <g class="yansima" fill="#ffb38a"><rect x="300" y="196" width="34" height="3" rx="1.5" opacity=".55"/><rect x="292" y="212" width="50" height="3" rx="1.5" opacity=".4"/><rect x="306" y="230" width="22" height="3" rx="1.5" opacity=".3"/><rect x="296" y="250" width="40" height="3" rx="1.5" opacity=".2"/></g>
+        <g class="dalga derin" fill="none" stroke="#2c7a85" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path id="derin"/></g>
         </g>
       </svg>
     </section>
@@ -263,7 +295,7 @@
       <h2 id="b-ruzgar">Rüzgâr</h2>
       <p class="alt" id="ruzgar-alt">Rüzgâr adları balıkçıların bildiği gibi, estiği yöne göre.</p>
       <div class="ruzgar">
-        <svg class="pusula" id="pusula" viewBox="-196 -160 392 320" role="img" aria-label="Rüzgâr pusulası"></svg>
+        <svg class="pusula" id="pusula" viewBox="-196 -166 392 332" role="img" aria-label="Rüzgâr pusulası"></svg>
         <div>
           <div class="saatlik"><ol id="saatlik"></ol></div>
           <p class="birim">Saatlik rüzgâr, km/s. Ok rüzgârın gittiği yönü gösterir. Turuncu 5, kırmızı 6 kuvvet ve üstü.</p>
@@ -375,6 +407,12 @@
     const g = hal === "kotu" ? 14 : hal === "orta" ? 8 : 4;
     $("dalga-arka").setAttribute("d", dalgaYolu(164, g * .8, 100));
     $("dalga-on").setAttribute("d", dalgaYolu(176, g, 200 / 1));
+    let d = "";
+    for (const [y, x0, n] of [[214, 20, 3], [238, 120, 4], [262, 40, 3], [282, 180, 5]]) {
+      d += `M${x0} ${y}`; for (let i = 0; i < n; i++) d += ` q 10 ${-g * .35} 20 0 t 20 0`;
+      d += ` M${x0 + 200} ${y}`; for (let i = 0; i < n; i++) d += ` q 10 ${-g * .35} 20 0 t 20 0`;
+    }
+    $("derin").setAttribute("d", d);
     $("sahne").setAttribute("class", "sahne " + (hal || ""));
   }
   (function yagmur() {
@@ -389,28 +427,37 @@
   // ---------- pusula ----------
   function pusula(deg, kmh) {
     const r = 112, parca = [];
-    parca.push(`<circle r="${r}" fill="none" stroke="#10282c" stroke-width="1.5"/>`);
-    parca.push(`<circle r="${r - 34}" fill="none" stroke="#10282c" stroke-width=".8" opacity=".35"/>`);
+    const simdi = deg == null ? -1 : yonIdx(deg);
+    parca.push(`<circle r="${r}" fill="#f6fbf9" stroke="#10282c" stroke-width="1.5"/>`);
+    parca.push(`<circle r="${r - 7}" fill="none" stroke="#10282c" stroke-width=".7"/>`);
     for (let i = 0; i < 32; i++) {
       const a = i * 11.25 * Math.PI / 180, uzun = i % 4 === 0;
-      const r1 = r - (uzun ? 10 : 5);
-      parca.push(`<line x1="${(Math.sin(a) * r1).toFixed(1)}" y1="${(-Math.cos(a) * r1).toFixed(1)}" x2="${(Math.sin(a) * r).toFixed(1)}" y2="${(-Math.cos(a) * r).toFixed(1)}" stroke="#10282c" stroke-width="${uzun ? 1.6 : .8}"/>`);
+      const r1 = r - (uzun ? 14 : 7);
+      parca.push(`<line x1="${(Math.sin(a) * r1).toFixed(1)}" y1="${(-Math.cos(a) * r1).toFixed(1)}" x2="${(Math.sin(a) * r).toFixed(1)}" y2="${(-Math.cos(a) * r).toFixed(1)}" stroke="#10282c" stroke-width="${uzun ? 1.6 : .7}"/>`);
     }
-    const simdi = deg == null ? -1 : yonIdx(deg);
+    // Pusula gülü: 8 köşeli yıldız, her köşe iki tonlu. Rüzgârın estiği köşe turuncu.
+    const kose = (i) => {
+      const ana = i % 2 === 0, boy = ana ? r - 18 : r - 46, gen = ana ? 15 : 11;
+      const a = i * 45 * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), px = Math.cos(a), py = Math.sin(a);
+      const uc = `${(ux * boy).toFixed(1)} ${(uy * boy).toFixed(1)}`;
+      const sol = `${(px * -gen).toFixed(1)} ${(py * -gen).toFixed(1)}`, sag = `${(px * gen).toFixed(1)} ${(py * gen).toFixed(1)}`;
+      const vurgu = i === simdi;
+      return `<path d="M0 0 L ${sol} L ${uc} Z" fill="${vurgu ? "#ff5320" : "#12505e"}"/>`
+        + `<path d="M0 0 L ${sag} L ${uc} Z" fill="${vurgu ? "#ffb08f" : "#cfe3dc"}" stroke="#12505e" stroke-width=".8"/>`;
+    };
+    [1, 3, 5, 7, 0, 2, 4, 6].forEach((i) => parca.push(kose(i)));
+    parca.push(`<circle r="${r - 66}" fill="none" stroke="#12505e" stroke-width=".8" opacity=".6"/>`);
     YONLER.forEach((ad, i) => {
       const a = i * 45 * Math.PI / 180, yan = i % 4 === 2, rr = r + (yan ? 10 : 24);
       const hiza = !yan ? "" : i === 2 ? ` style="text-anchor:start"` : ` style="text-anchor:end"`;
       parca.push(`<text class="ad${i === simdi ? " simdi" : ""}"${hiza} x="${(Math.sin(a) * rr).toFixed(1)}" y="${(-Math.cos(a) * rr).toFixed(1)}">${ad}</text>`);
     });
     if (deg != null) {
-      // Ok rüzgârın geldiği yönden merkeze doğru akar
-      parca.push(`<g transform="rotate(${deg})">
-        <path d="M0 ${-r + 14} L 0 40" stroke="#ff5320" stroke-width="5" stroke-linecap="round"/>
-        <path d="M-13 30 L 0 56 L 13 30 Z" fill="#ff5320"/>
-        <circle cy="${-r + 14}" r="6" fill="#ff5320"/></g>`);
-      parca.push(`<circle r="30" fill="#e4efe9" stroke="#10282c" stroke-width="1.2"/>`);
-      parca.push(`<text text-anchor="middle" dominant-baseline="central" y="-5" style="font:800 22px var(--yazi);font-stretch:80%" fill="#10282c">${tam(kmh)}</text>`);
-      parca.push(`<text text-anchor="middle" dominant-baseline="central" y="14" style="font:500 11px var(--yazi)" fill="#4b6468">km/s</text>`);
+      // Halkanın dışında, rüzgârın tam geldiği yeri gösteren işaret
+      parca.push(`<g transform="rotate(${deg})"><path d="M-8 ${-r - 12} L 8 ${-r - 12} L 0 ${-r + 2} Z" fill="#ff5320" stroke="#10282c" stroke-width="1"/></g>`);
+      parca.push(`<circle r="27" fill="#f6fbf9" stroke="#10282c" stroke-width="1.2"/>`);
+      parca.push(`<text text-anchor="middle" dominant-baseline="central" y="-5" style="font:800 21px var(--yazi);font-stretch:80%" fill="#10282c">${tam(kmh)}</text>`);
+      parca.push(`<text text-anchor="middle" dominant-baseline="central" y="13" style="font:500 10px var(--yazi)" fill="#4b6468">km/s</text>`);
     }
     $("pusula").innerHTML = parca.join("");
     $("pusula").setAttribute("aria-label", deg == null ? "Rüzgâr pusulası" : `Rüzgâr ${yonAdi(deg)} yönünden, saatte ${tam(kmh)} kilometre`);
@@ -635,6 +682,10 @@
     halkTakvimi();
   }
 
+  (function tarih() {
+    const t = new Date(), f = (o) => new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", ...o }).format(t);
+    $("tarih").textContent = `${f({ day: "numeric", month: "long" })}, ${f({ weekday: "long" })}`;
+  })();
   sahneyiKur("iyi");
   Promise.all([
     fetch("data/baliklar.json").then((r) => r.json()).then((j) => { baliklar = j; balikTablosu(); }),

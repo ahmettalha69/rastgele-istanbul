@@ -163,7 +163,7 @@
 
   /* Balıklar */
   .balik-kap { overflow-x: auto; }
-  .baliklar { width: 100%; min-width: 760px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .baliklar { width: 100%; min-width: 980px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .baliklar th, .baliklar td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--kagit-koyu); vertical-align: middle; }
   .baliklar thead th { font-size: 14px; font-weight: 500; color: var(--soluk); border-bottom: 2px solid var(--murekkep); }
   .baliklar tbody th { font-size: 19px; font-weight: 700; font-stretch: 88%; white-space: nowrap; }
@@ -176,6 +176,13 @@
   .ay-bas { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; font-size: 12px; text-align: center; min-width: 300px; }
   .ay-bas .bu { font-weight: 800; color: var(--murekkep); }
   .simdi-geciyor { font-weight: 650; color: var(--deniz); }
+  .baliklar td.nasil { font-size: 15px; line-height: 1.35; max-width: 17em; }
+  .baliklar td.nasil strong { font-weight: 650; }
+  .takimlar { list-style: none; margin: 0; padding: 0; }
+  .takimlar li { display: grid; grid-template-columns: 210px minmax(0, 1fr) 260px; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--kagit-koyu); align-items: baseline; }
+  .takimlar li:first-child { border-top: 2px solid var(--murekkep); }
+  .takimlar .ad { font-size: 21px; font-weight: 700; font-stretch: 88%; }
+  .takimlar .balik { color: var(--deniz); font-weight: 600; }
   .yasak-var { color: var(--kotu); font-weight: 600; }
   .kurallar { columns: 2 320px; column-gap: 40px; margin: 26px 0 0; padding-left: 20px; }
   .kurallar li { margin: 0 0 8px; break-inside: avoid; }
@@ -202,6 +209,7 @@
     .hafta li { display: grid; grid-template-columns: 120px 150px minmax(0, 1fr); gap: 10px; align-items: baseline; border-right: 0; border-bottom: 1px solid var(--kagit-koyu); padding: 10px 6px; }
     .hafta .h { margin: 0; }
     .meralar li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .takimlar li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .gok { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .alt-bilgi { grid-template-columns: minmax(0, 1fr); }
   }
@@ -322,9 +330,15 @@
 
     <section class="bolum" aria-labelledby="b-balik">
       <h2 id="b-balik">Ne geçiyor?</h2>
-      <p class="alt">Koyu kutular balığın İstanbul'da genelde bol olduğu aylar; bu balıkçı tecrübesidir, yıldan yıla kayar. Boy ve yasaklar resmi tebliğden.</p>
+      <p class="alt">Koyu kutular balığın İstanbul'da genelde bol olduğu aylar. Aylar, takım ve yem balıkçı tecrübesidir, yıldan yıla kayar. Boy ve yasaklar resmi tebliğden.</p>
       <div class="balik-kap"><table class="baliklar" id="baliklar"></table></div>
       <ul class="kurallar" id="kurallar"></ul>
+    </section>
+
+    <section class="bolum" aria-labelledby="b-rehber">
+      <h2 id="b-rehber">Kısa rehber</h2>
+      <p class="alt">Yeni başlayanlar için beş temel takım. Hangi balığa hangisi gider, tablodaki "Takım ve yem" sütununda.</p>
+      <ul class="takimlar" id="takimlar"></ul>
     </section>
 
     <section class="bolum" aria-labelledby="b-halk">
@@ -480,17 +494,19 @@
   function balikTablosu() {
     if (!baliklar) return;
     const buAy = Number(istSaat().slice(5, 7));
-    const bas = `<thead><tr><th scope="col">Balık</th><th scope="col"><div class="ay-bas">${AY_KISA.map((a, i) => `<span class="${i + 1 === buAy ? "bu" : ""}" title="${AYLAR[i]}">${a}</span>`).join("")}</div></th><th scope="col">En küçük boy</th><th scope="col">Yasak dönem</th></tr></thead>`;
+    const bas = `<thead><tr><th scope="col">Balık</th><th scope="col"><div class="ay-bas">${AY_KISA.map((a, i) => `<span class="${i + 1 === buAy ? "bu" : ""}" title="${AYLAR[i]}">${a}</span>`).join("")}</div></th><th scope="col">Takım ve yem</th><th scope="col">En küçük boy</th><th scope="col">Yasak dönem</th></tr></thead>`;
     const sirali = [...baliklar.baliklar].sort((a, b) => (b.aylar.includes(buAy) - a.aylar.includes(buAy)));
     const satir = sirali.map((b) => {
       const var_ = b.aylar.includes(buAy);
       return `<tr><th scope="row">${esc(b.ad)}${var_ ? ` <span class="simdi-geciyor">· şimdi</span>` : ""}${b.not ? `<small>${esc(b.not)}</small>` : ""}</th>
         <td class="ay-hucre"><div class="aylar" aria-label="${esc(b.ad)} için bol aylar: ${b.aylar.map((m) => AYLAR[m - 1]).join(", ")}">${AYLAR.map((_, i) => `<span class="${b.aylar.includes(i + 1) ? "var" : ""}${i + 1 === buAy ? " bu" : ""}"></span>`).join("")}</div></td>
+        <td data-k="Takım ve yem" class="nasil"><strong>${esc(b.takim)}</strong><br>${esc(b.yem)}</td>
         <td data-k="En küçük boy">${esc(b.boy)}${b.miktar !== "kg" ? `, ${esc(b.miktar)}` : ""}</td>
         <td data-k="Yasak dönem">${b.yasak ? `<span class="yasak-var">${esc(b.yasak)}</span>` : "Yok"}</td></tr>`;
     }).join("");
     $("baliklar").innerHTML = bas + `<tbody>${satir}</tbody>`;
     $("kurallar").innerHTML = baliklar.kurallar.map((k) => `<li>${esc(k)}</li>`).join("");
+    $("takimlar").innerHTML = baliklar.takimlar.map((t) => `<li><span class="ad">${esc(t.ad)}</span><span class="nasil">${esc(t.nasil)}</span><span class="balik">${esc(t.balik)}</span></li>`).join("");
   }
 
   function halkTakvimi() {

@@ -5,20 +5,235 @@
     "degisiklik": "https://www.resmigazete.gov.tr/eskiler/2026/09/20260916-5.pdf"
   },
   "baliklar": [
-    { "ad": "İstavrit", "boy": "12 cm", "miktar": "kg", "yasak": null, "aylar": [1, 2, 3, 4, 9, 10, 11, 12], "not": "Çaparinin kralı. Köprüde, iskelede bol." },
-    { "ad": "Lüfer", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [9, 10, 11, 12], "not": "Defne yaprağı, çinekop, sarıkanat, lüfer, kofana: hepsi aynı balık, boyu farklı." },
-    { "ad": "Palamut", "boy": "25 cm", "miktar": "kg", "yasak": "1 Nisan – 14 Ağustos", "aylar": [9, 10, 11], "not": "Sonbaharda Boğaz'dan sürü hâlinde geçer." },
-    { "ad": "Kolyoz", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [8, 9, 10, 11], "not": "Uskumrunun kuzeni, çapariye hızlı vurur." },
-    { "ad": "Uskumru", "boy": "20 cm", "miktar": "kg", "yasak": null, "aylar": [10, 11, 12], "not": "" },
-    { "ad": "Mezgit", "boy": "13 cm", "miktar": "kg", "yasak": null, "aylar": [12, 1, 2, 3], "not": "Soğuk suyu sever, kışın derinden gelir." },
-    { "ad": "Levrek", "boy": "25 cm", "miktar": "kg", "yasak": null, "aylar": [11, 12, 1, 2, 3], "not": "Dalgalı, bulanık suda kıyıya yanaşır." },
-    { "ad": "Karagöz", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [10, 11, 12, 1, 2, 3, 4], "not": "Kayalık meraların balığı." },
-    { "ad": "Sargoz", "boy": "21 cm", "miktar": "kg", "yasak": null, "aylar": [11, 12, 1, 2, 3], "not": "Lodostan sonra köpüklü suda aranır." },
-    { "ad": "Kefal", "boy": "20 cm (has kefal 30 cm)", "miktar": "kg", "yasak": null, "aylar": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "not": "Yıl boyu var, ekmek içiyle bile gelir." },
-    { "ad": "Kırlangıç", "boy": "18 cm", "miktar": "kg", "yasak": null, "aylar": [12, 1, 2, 3], "not": "" },
-    { "ad": "Çipura", "boy": "20 cm", "miktar": "kg", "yasak": null, "aylar": [5, 6, 7, 8, 9, 10], "not": "" },
-    { "ad": "Barbunya", "boy": "12 cm", "miktar": "kg", "yasak": null, "aylar": [5, 6, 7, 8, 9], "not": "" },
-    { "ad": "Kalkan", "boy": "45 cm", "miktar": "1 adet", "yasak": "15 Nisan – 15 Haziran", "aylar": [11, 12, 1, 2, 3], "not": "Kıyıdan nadir, çoğunlukla tekneden." }
+    {
+      "ad": "İstavrit",
+      "boy": "12 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "not": "Çaparinin kralı. Köprüde, iskelede bol.",
+      "takim": "Çapari",
+      "yem": "Yemsiz tüy çapari; durgun günde ucuna karides ya da balık eti"
+    },
+    {
+      "ad": "Lüfer",
+      "boy": "18 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "not": "Defne yaprağı, çinekop, sarıkanat, lüfer, kofana: hepsi aynı balık, boyu farklı.",
+      "takim": "Zoka, kaşık, canlı yem",
+      "yem": "Rapala ya da kaşıkla atıp sar; canlı istavrit; akşamüstü"
+    },
+    {
+      "ad": "Palamut",
+      "boy": "25 cm",
+      "miktar": "kg",
+      "yasak": "1 Nisan – 14 Ağustos",
+      "aylar": [
+        9,
+        10,
+        11
+      ],
+      "not": "Sonbaharda Boğaz'dan sürü hâlinde geçer.",
+      "takim": "Çapari, zoka",
+      "yem": "Palamut çaparisi ya da rapala; sürü geçerken hızlı sar"
+    },
+    {
+      "ad": "Kolyoz",
+      "boy": "18 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "not": "Uskumrunun kuzeni, çapariye hızlı vurur.",
+      "takim": "Çapari",
+      "yem": "Tüy çapari; sürü yüzeye yakınken"
+    },
+    {
+      "ad": "Uskumru",
+      "boy": "20 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        10,
+        11,
+        12
+      ],
+      "not": "",
+      "takim": "Çapari",
+      "yem": "Tüy çapari; balık eti takılı çapari da olur"
+    },
+    {
+      "ad": "Mezgit",
+      "boy": "13 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "not": "Soğuk suyu sever, kışın derinden gelir.",
+      "takim": "Dip oltası",
+      "yem": "Midye, karides, balık eti; derin suda dibe bırak"
+    },
+    {
+      "ad": "Levrek",
+      "boy": "25 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "not": "Dalgalı, bulanık suda kıyıya yanaşır.",
+      "takim": "Zoka, canlı yem",
+      "yem": "Rapala, silikon; canlı karides; dalgalı, bulanık suda şafakta"
+    },
+    {
+      "ad": "Karagöz",
+      "boy": "18 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "not": "Kayalık meraların balığı.",
+      "takim": "Dip ya da şamandıralı olta",
+      "yem": "Karides, midye, mamun; kayalık dibinde ince misina"
+    },
+    {
+      "ad": "Sargoz",
+      "boy": "21 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "not": "Lodostan sonra köpüklü suda aranır.",
+      "takim": "Dip ya da şamandıralı olta",
+      "yem": "Karides, midye, yengeç; lodos sonrası köpüklü kayalık"
+    },
+    {
+      "ad": "Kefal",
+      "boy": "20 cm (has kefal 30 cm)",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "not": "Yıl boyu var, ekmek içiyle bile gelir.",
+      "takim": "Şamandıralı olta",
+      "yem": "Ekmek içi, hamur yem; küçük iğne, ince misina"
+    },
+    {
+      "ad": "Kırlangıç",
+      "boy": "18 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "not": "",
+      "takim": "Dip oltası",
+      "yem": "Karides, balık eti; kumluk-çamurluk dip"
+    },
+    {
+      "ad": "Çipura",
+      "boy": "20 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "not": "",
+      "takim": "Dip oltası",
+      "yem": "Midye, yengeç, karides; kalın iğne, sabırlı bekle"
+    },
+    {
+      "ad": "Barbunya",
+      "boy": "12 cm",
+      "miktar": "kg",
+      "yasak": null,
+      "aylar": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "not": "",
+      "takim": "Dip oltası",
+      "yem": "Mamun, karides; kumluk dipte küçük iğne"
+    },
+    {
+      "ad": "Kalkan",
+      "boy": "45 cm",
+      "miktar": "1 adet",
+      "yasak": "15 Nisan – 15 Haziran",
+      "aylar": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "not": "Kıyıdan nadir, çoğunlukla tekneden.",
+      "takim": "Dip oltası (tekneden)",
+      "yem": "Canlı küçük balık; kumlu dipte"
+    }
   ],
   "kurallar": [
     "Kişi başı en fazla 5 kg balık götürülebilir; tek balık 5 kg'ı geçerse o balık sayılır.",
@@ -29,5 +244,32 @@
     "1 Nisan – 15 Kasım arası şamandırayla çevrili yüzme alanlarında avlanmak yasak.",
     "İstanbul Boğazı'nda gemi trafik ayrım şeridinde avlanmak yasak (Eylül 2026'dan beri).",
     "Amatörün tuttuğu balık satılamaz."
+  ],
+  "takimlar": [
+    {
+      "ad": "Çapari",
+      "nasil": "Tek ipte sıra sıra küçük iğneler, ucunda kurşun. Atıp dibe yakın indir, kısa çekişlerle oynatıp yavaşça topla. Yasal sınır: en fazla 15 iğne.",
+      "balik": "İstavrit, kolyoz, uskumru, palamut"
+    },
+    {
+      "ad": "Zoka ve kaşık (spin)",
+      "nasil": "Balık şeklindeki sahte yemi (rapala, kaşık, silikon) uzağa at ve sar. Sarma hızını değiştirerek dene; balık saldırınca hemen kaldır.",
+      "balik": "Lüfer, levrek, palamut"
+    },
+    {
+      "ad": "Dip oltası",
+      "nasil": "Ağır kurşun dipte durur, iğneler biraz üstünde bekler. Yemi tak, at, misinayı ger ve kamışın ucunu izle; vuruşu ucun titremesinden anlarsın.",
+      "balik": "Mezgit, çipura, barbunya, kırlangıç, karagöz"
+    },
+    {
+      "ad": "Şamandıralı olta",
+      "nasil": "Yem şamandıranın altında belli derinlikte asılı durur. Derinliği balığa göre ayarla; şamandıra batınca ya da yana kaçınca kaldır.",
+      "balik": "Kefal, karagöz, sargoz"
+    },
+    {
+      "ad": "Canlı yem",
+      "nasil": "Çapariyle tuttuğun küçük istavriti tek iğneye sırtından tak, serbest bırak. Lüferin büyüğü buna gelir. Yemlik balık en fazla 12 cm olur, kovada en fazla 30 tane tutabilirsin.",
+      "balik": "Lüfer, levrek, kalkan"
+    }
   ]
 }
